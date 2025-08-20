@@ -1,0 +1,28 @@
+import React from 'react'
+import Form from 'next/form'
+import SearckFormReset from './SearchFromReset'
+import { Search } from 'lucide-react'
+const SearchForm = ({ query }: { query?: string }) => {
+
+    return (
+        <Form action='/' scroll={false} className='search-form'>
+            <input
+                className='search-input'
+                name='query'
+                defaultValue={query}
+                placeholder='search startup'
+            />
+            <div className='flex gap-2'>
+                {
+                    query && <SearckFormReset />
+                }
+                <button type='submit' className='search-btn '>
+                    <Search className='size-5' />
+                </button>
+            </div>
+
+        </Form>
+    )
+}
+
+export default SearchForm
